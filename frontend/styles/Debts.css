@@ -1,0 +1,549 @@
+/* ═══════════════════════════════════════════════
+   DEBTS PAGE — COMPLETE CSS
+   (Original + Monthly Snapshot + Payment Tracking)
+   ═══════════════════════════════════════════════ */
+
+/* ── Container and Layout ── */
+.debts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Summary Ribbon ── */
+.summary-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.summary-item {
+  background: #0d0d14;
+  padding: 20px;
+  text-align: left;
+}
+
+/* ── Debt Card ── */
+.debt-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  padding: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.debt-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(4px);
+}
+
+.debt-card.priority-active {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.08) 0%, rgba(13, 13, 21, 1) 100%);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 10px 30px -15px rgba(99, 102, 241, 0.2);
+}
+
+/* Paid card — subtle green left border */
+.debt-card-paid {
+  border-left: 3px solid rgba(52, 211, 153, 0.4) !important;
+}
+
+/* ── Badges ── */
+.badge-label {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.priority-badge {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+/* This month paid badge */
+.paid-this-month-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-left: auto;
+}
+
+/* ── Progress Bar ── */
+.debt-progress-container {
+  margin-top: 4px;
+}
+
+.debt-progress-bg {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.debt-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s ease-in-out;
+}
+
+/* ── Payment History Row ── */
+.payment-history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.payment-month-ticks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.month-tick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.2);
+  min-width: 32px;
+}
+
+.month-tick-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s;
+}
+
+.month-tick-btn:hover {
+  transform: scale(1.15);
+}
+
+.tick-paid    { color: #34d399; }
+.tick-unpaid  { color: rgba(255, 255, 255, 0.12); }
+.tick-current { color: rgba(99, 102, 241, 0.7); }
+
+.tick-cta {
+  display: block;
+  font-size: 8px;
+  color: rgba(99, 102, 241, 0.6);
+  text-align: center;
+  margin-top: 1px;
+  font-weight: 700;
+}
+
+/* ── Monthly Snapshot Block ── */
+.monthly-snapshot {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.snapshot-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.snapshot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.snapshot-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.snapshot-pill strong {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+/* Highlighted "Balance drops by" pill */
+.snapshot-pill.balance-drop-pill {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.15);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.interest-dot  { background: #f87171; }
+.principal-dot { background: #34d399; }
+
+/* ── Interest vs Principal Split Bar ── */
+.split-bar-wrap { margin-top: 2px; }
+
+.split-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.split-bar-interest {
+  background: #f87171;
+  transition: width 0.5s ease;
+}
+
+.split-bar-principal {
+  background: #34d399;
+  transition: width 0.5s ease;
+}
+
+.split-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+/* ── Forecast Toggle Button ── */
+.forecast-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.forecast-toggle:hover {
+  color: rgba(99, 102, 241, 0.9);
+}
+
+/* ── 6-Month Forecast Table ── */
+.forecast-table-wrap {
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.forecast-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.forecast-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.forecast-table td {
+  padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.forecast-table tr:last-child td {
+  border-bottom: none;
+}
+
+.forecast-table .current-month-row td {
+  background: rgba(99, 102, 241, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.now-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 9px;
+  padding: 1px 6px;
+  background: rgba(99, 102, 241, 0.25);
+  color: #a5b4fc;
+  border-radius: 99px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.forecast-note {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  margin: 0;
+}
+
+/* ── Forecast Table Pay Button ── */
+.forecast-pay-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.fpb-paid {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+}
+
+.fpb-unpaid {
+  background: rgba(99, 102, 241, 0.12);
+  color: rgba(99, 102, 241, 0.8);
+}
+
+.fpb-unpaid:hover { background: rgba(99, 102, 241, 0.22); }
+
+.forecast-paid-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #34d399;
+}
+
+/* ── Drop Badge (in table) ── */
+.drop-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.drop-badge.positive {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+}
+
+.drop-badge.zero {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Pay Modal ── */
+.pay-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.pay-modal {
+  background: #1a1a2e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 360px;
+  overflow: hidden;
+  animation: modalPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.pay-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pay-modal-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.pay-modal-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+.pay-modal-body { padding: 1.25rem; }
+
+.pay-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.pay-input:focus {
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+.pay-quick-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.pay-quick-btns button {
+  flex: 1;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pay-quick-btns button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.pay-modal-footer {
+  display: flex;
+  gap: 8px;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pay-btn-remove {
+  background: none;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: rgba(248, 113, 113, 0.6);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pay-btn-remove:hover {
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+}
+
+.pay-btn-save {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  background: rgba(99, 102, 241, 0.85);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pay-btn-save:hover:not(:disabled) { background: rgba(99, 102, 241, 1); }
+
+.pay-btn-save:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Add Debt Button ── */
+.btn-add-debt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 12px;
+  color: #a5b4fc;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-add-debt:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.5);
+  color: white;
+}
